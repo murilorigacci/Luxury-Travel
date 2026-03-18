@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Travel | Descubra o Mundo com Elegância</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Variáveis de Cores e Fontes */
+        :root {
+            --bg-color: #061021;
+            --accent-blue: #1e40af;
+            --accent-blue-light: #3b82f6;
+            --blue-gradient: linear-gradient(135deg, var(--accent-blue-light), var(--accent-blue));
+            --text-light: #f8fafc;
+            --text-gray: #cbd5e1;
+            --chat-bg: #0b172e;
+            --chat-bubble-sofia: #152a4f;
+
+            --font-title: 'Montserrat', sans-serif;
+            --font-text: 'Lato', sans-serif;
+        }
+
+        /* Reset Básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            font-family: var(--font-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animação Fade-in */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Botões Globais */
+        .btn {
+            display: inline-block;
+            background: var(--blue-gradient);
+            color: var(--bg-color);
+            padding: 12px 28px;
+            border: none;
+            border-radius: 30px;
+            font-family: var(--font-text);
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-blue);
+            color: var(--bg-color);
+        }
+
+        /* --- (1) Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(6, 16, 33, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* --- (2) Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(6, 16, 33, 0.6), rgba(6, 16, 33, 0.8)),
+                        url('https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?q=80&w=2070&auto=format&fit=crop') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 0;
+        }
+
+        .hero h1 {
+            font-family: var(--font-title);
+            font-size: 4.5rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* --- (3) Destinos Section --- */
+        .destinos-section {
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        .destinos-section h2 {
+            font-family: var(--font-title);
+            font-size: 3rem;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+        }
+
+        .destinos-section > p {
+            color: var(--text-gray);
+            margin-bottom: 50px;
+        }
+
+        .grid-destinos {
+            display: grid;
+            /* Força 3 colunas independentemente do conteúdo no desktop */
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px; /* Gap aumentado para os cartões maiores */
+        }
+
+        .card-destino {
+            position: relative;
+            height: 500px; /* Altura aumentada (antes era 400px) */
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card-destino img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            transition: background 0.3s ease;
+        }
+
+        .card-destino:hover img {
+            transform: scale(1.05);
+        }
+
+        .card-destino:hover .card-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 100%);
+        }
+
+        .card-destino h3 {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .card-destino .btn-destino {
+            align-self: flex-start;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+
+        /* --- (4) Chat Widget --- */
+        .chat-widget-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--bg-color);
+            border: 2px solid var(--accent-blue);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            z-index: 9999;
+            transition: transform 0.3s ease;
+        }
+
+        .chat-widget-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 400px;
+            height: 500px;
+            background: var(--chat-bg);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            transform: scale(0);
+            transform-origin: bottom right;
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            overflow: hidden;
+        }
+
+        .chat-window.open {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .chat-header {
+            background: var(--bg-color);
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .online-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .chat-header-title {
+            font-family: var(--font-title);
+            font-weight: 600;
+            color: var(--accent-blue);
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .close-chat:hover {
+            color: var(--text-light);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+
+        .bubble {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .bubble.sofia {
+            align-self: flex-start;
+            background: var(--chat-bubble-sofia);
+            color: var(--text-light);
+            border-bottom-left-radius: 2px;
+        }
+
+        .bubble.sofia.vip {
+            border: 2px solid #c9a84c;
+            box-shadow: 0 0 10px rgba(201, 168, 76, 0.3);
+        }
+
+        .bubble.usuario {
+            align-self: flex-end;
+            background: var(--blue-gradient);
+            color: var(--bg-color);
+            border-bottom-right-radius: 2px;
+            font-weight: 600;
+        }
+
+        .chat-input-area {
+            padding: 15px;
+            background: var(--bg-color);
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            background: var(--chat-bubble-sofia);
+            border: 1px solid #333;
+            color: var(--text-light);
+            padding: 10px 15px;
+            border-radius: 20px;
+            outline: none;
+            font-family: var(--font-text);
+        }
+
+        .chat-input-area input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .btn-enviar {
+            background: var(--accent-blue);
+            color: var(--bg-color);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .btn-enviar:hover {
+            background: var(--accent-blue-light);
+        }
+
+        /* Spinner Styles */
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 15px;
+            align-items: center;
+        }
+
+        .typing-indicator span {
+            width: 6px;
+            height: 6px;
+            background-color: var(--text-gray);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Responsividade */
+        @media (max-width: 1024px) {
+            .grid-destinos {
+                grid-template-columns: repeat(2, 1fr); /* 2 colunas para ecrãs médios (tablets) */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            nav ul { display: none; }
+            .hero-buttons { flex-direction: column; }
+
+            .grid-destinos {
+                grid-template-columns: 1fr; /* 1 coluna para telemóveis */
+            }
+            .card-destino {
+                height: 400px; /* Reduz ligeiramente a altura em telemóveis */
+            }
+
+            .chat-window {
+                width: calc(100% - 40px);
+                right: 20px;
+                bottom: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">Luxury Travel ✈️</a>
+        <nav>
+            <ul>
+                <li><a href="#">Início</a></li>
+                <li><a href="#destinos">Destinos</a></li>
+                <li><a onclick="abrirChat()">Falar com Consultor</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero fade-in">
+        <h1>Descubra o Mundo com Elegância</h1>
+        <p>Experiências únicas, planeadas à sua medida.</p>
+        <div class="hero-buttons">
+            <a href="#destinos" class="btn">Explorar Destinos</a>
+            <button class="btn btn-outline" onclick="abrirChat()">Falar com Consultor</button>
+        </div>
+    </section>
+
+    <!-- Destinos Section -->
+    <section id="destinos" class="destinos-section">
+        <h2 class="fade-in">Destinos em Destaque</h2>
+        <p class="fade-in">Curadoria exclusiva dos lugares mais cobiçados do planeta.</p>
+
+        <div class="grid-destinos">
+            <!-- Card 1 -->
+            <div class="card-destino fade-in">
+                <img src="https://www.segueviagem.com.br/wp-content/uploads/2025/04/caribe-2.png" alt="Caraíbas">
+                <div class="card-overlay">
+                    <h3>Caribe</h3>
+                    <button class="btn btn-destino" data-destino="Caraíbas">Quero ir para lá →</button>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="card-destino fade-in">
+                <img src="https://monitordomercado.com.br/wp-content/uploads/2024/12/paris_1733560390626-1024x576.jpg" alt="Paris">
+                <div class="card-overlay">
+                    <h3>Paris</h3>
+                    <button class="btn btn-destino" data-destino="Paris">Quero ir para lá →</button>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="card-destino fade-in">
+                <img src="https://sitecontent.kumon.com.br/site/general/638814864529335322_cultura-japonesa.jpg?width=100" alt="Japão">
+                <div class="card-overlay">
+                    <h3>Japão</h3>
+                    <button class="btn btn-destino" data-destino="Japão">Quero ir para lá →</button>
+                </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="card-destino fade-in">
+                <img src="https://ilhasmaldivas.com.br/wp-content/uploads/2021/10/ilhas-maldivas-galeria-vakkaru-resort-02.jpg" alt="Maldivas">
+                <div class="card-overlay">
+                    <h3>Maldivas</h3>
+                    <button class="btn btn-destino" data-destino="Maldivas">Quero ir para lá →</button>
+                </div>
+            </div>
+            <!-- Card 5 -->
+            <div class="card-destino fade-in">
+                <img src="https://www.geoex.com/_next/image?url=https%3A%2F%2Fkxn3vdktxmez55pl.public.blob.vercel-storage.com%2FHero_Patagonia_Mount%2520Fitz%2520Roy_AdobeStock_214440981.jpg&w=2048&q=85" alt="Patagónia">
+                <div class="card-overlay">
+                    <h3>Patagónia</h3>
+                    <button class="btn btn-destino" data-destino="Patagónia">Quero ir para lá →</button>
+                </div>
+            </div>
+            <!-- Card 6 -->
+            <div class="card-destino fade-in">
+                <img src="https://cdn.americachip.com/wp-content/uploads/2020/04/o-que-fazer-em-nova-york.jpg" alt="Nova Iorque">
+                <div class="card-overlay">
+                    <h3>Nova York</h3>
+                    <button class="btn btn-destino" data-destino="Nova Iorque">Quero ir para lá →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget-btn" onclick="abrirChat()" id="chatBtn">
+        ✈️
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="chat-header-info">
+                <div class="online-indicator"></div>
+                <div class="chat-header-title">Sofia — Consultora Luxury Travel</div>
+            </div>
+            <button class="close-chat" onclick="fecharChat()">✕</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="bubble sofia">
+                Olá! Sou a Sofia, a sua concierge de viagens. Para onde sonha viajar hoje?
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" id="input-chat" placeholder="Escreva a sua mensagem..." autocomplete="off">
+            <button class="btn-enviar" id="btn-enviar">➤</button>
+        </div>
+    </div>
+
+    <!-- JavaScript Vanilla -->
+    <script>
+        // CONFIGURAÇÃO DO WEBHOOK
+        const WEBHOOK_URL = 'http://localhost:5678/webhook/luxury-travel';
+
+        // Animação de Fade-in no Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // --- LÓGICA DO CHAT ---
+
+        const chatWindow = document.getElementById('chatWindow');
+        const chatMessages = document.getElementById('chatMessages');
+        const inputChat = document.getElementById('input-chat');
+        let isChatOpen = false;
+
+        function abrirChat() {
+            chatWindow.classList.add('open');
+            isChatOpen = true;
+            inputChat.focus();
+        }
+
+        function fecharChat() {
+            chatWindow.classList.remove('open');
+            isChatOpen = false;
+        }
+
+        function scrollParaFim() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function adicionarBolha(texto, tipo, vip = false) {
+            const div = document.createElement('div');
+            div.classList.add('bubble', tipo);
+            if (vip) {
+                div.classList.add('vip');
+            }
+            div.textContent = texto;
+            chatMessages.appendChild(div);
+            scrollParaFim();
+        }
+
+        function mostrarSpinner() {
+            const div = document.createElement('div');
+            div.classList.add('bubble', 'sofia', 'spinner-box');
+            div.id = 'spinner-digitando';
+            div.innerHTML = `
+                <div class="typing-indicator">
+                    <span></span><span></span><span></span>
+                </div>
+            `;
+            chatMessages.appendChild(div);
+            scrollParaFim();
+        }
+
+        function removerSpinner() {
+            const spinner = document.getElementById('spinner-digitando');
+            if (spinner) {
+                spinner.remove();
+            }
+        }
+
+        async function enviarMensagem(texto, destino = null) {
+            adicionarBolha(texto, 'usuario');
+            mostrarSpinner();
+
+            const payload = { message: texto };
+            if (destino) payload.destino = destino;
+
+            try {
+                const res = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                removerSpinner();
+
+                if (data && data.status === 'CONFIRMADO') {
+                    adicionarBolha(data.resposta, 'sofia', true);
+                } else if (data && data.resposta) {
+                    adicionarBolha(data.resposta, 'sofia');
+                } else {
+                    adicionarBolha('Mensagem recebida com sucesso! (A aguardar processamento)', 'sofia');
+                }
+            } catch (err) {
+                removerSpinner();
+                console.error("Erro no fetch: ", err);
+                adicionarBolha('Desculpe, tivemos um problema de ligação ao servidor. Verifique se o n8n está a correr.', 'sofia');
+            }
+        }
+
+        document.querySelectorAll('.btn-destino').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const destino = btn.dataset.destino;
+                abrirChat();
+                enviarMensagem('Tenho interesse em ' + destino + '!', destino);
+            });
+        });
+
+        document.getElementById('btn-enviar').addEventListener('click', () => {
+            const texto = inputChat.value.trim();
+            if (texto) {
+                inputChat.value = '';
+                enviarMensagem(texto);
+            }
+        });
+
+        inputChat.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const texto = inputChat.value.trim();
+                if (texto) {
+                    inputChat.value = '';
+                    enviarMensagem(texto);
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
